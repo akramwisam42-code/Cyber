@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AKRAM ALHARBY | BLACK OPS</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    background:#000;
+    color:#00ff88;
+    font-family:'Share Tech Mono', monospace;
+    overflow:hidden;
+}
+
+/* MATRIX */
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:0;
+}
+
+/* ACCESS SCREEN */
+#boot{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background:#000;
+    color:#00ff88;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    z-index:5;
+    font-size:18px;
+}
+
+.scan{
+    border:1px solid #00ff88;
+    padding:20px;
+    width:300px;
+    text-align:left;
+}
+
+.hidden{
+    display:none;
+}
+
+/* MAIN */
+.container{
+    position:relative;
+    z-index:2;
+    text-align:center;
+    top:50%;
+    transform:translateY(-50%);
+}
+
+/* GLITCH */
+.glitch{
+    font-size:42px;
+    position:relative;
+    animation:glitch 0.8s infinite;
+}
+
+@keyframes glitch{
+    0%{text-shadow:3px 0 red,-3px 0 blue;}
+    20%{text-shadow:-3px 0 red,3px 0 blue;}
+    40%{text-shadow:3px 3px red,-3px -3px blue;}
+    60%{text-shadow:-3px -3px red,3px 3px blue;}
+    80%{text-shadow:3px -3px red,-3px 3px blue;}
+    100%{text-shadow:3px 0 red,-3px 0 blue;}
+}
+
+/* BUTTONS */
+.btn{
+    display:block;
+    width:260px;
+    margin:15px auto;
+    padding:12px;
+    border:1px solid #00ff88;
+    color:#00ff88;
+    text-decoration:none;
+    transition:0.3s;
+}
+
+.btn:hover{
+    background:#00ff88;
+    color:#000;
+    box-shadow:0 0 20px #00ff88;
+}
+</style>
+</head>
+
+<body oncontextmenu="return false">
+
+<div id="boot">
+    <div class="scan" id="scanText">
+        Initializing secure system...<br>
+    </div>
+</div>
+
+<canvas id="matrix"></canvas>
+
+<div class="container hidden" id="main">
+    <div class="glitch">AKRAM ALHARBY</div>
+    <p>Cyber Security Specialist | Black Ops Division</p>
+
+    <a class="btn" href="https://wa.me/9647883885156?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20%D8%A7%D9%86%D8%A7%20%D8%A7%D9%83%D8%B1%D9%85%20%D9%85%D9%87%D9%86%D8%AF%D8%B3%20%D8%A8%D8%B1%D9%85%D8%AC%D9%8A%D8%A7%D8%AA%20%D9%88%D8%A7%D8%AE%D8%AA%D8%B5%D8%A7%D8%B5%20%D8%A7%D9%85%D9%86%20%D8%B3%D9%8A%D8%A8%D8%B1%D8%A7%D9%86%D9%8A%20%D9%82%D9%84%20%D9%84%D9%8A%20%D8%A8%D9%85%D8%A7%D8%B0%D8%A7%20%D8%A7%D8%B3%D8%A7%D8%B9%D8%AF%D9%83" target="_blank">
+        [ CONNECT WHATSAPP ]
+    </a>
+
+    <a class="btn" href="https://instagram.com/a.m_o.2" target="_blank">
+        [ INSTAGRAM ]
+    </a>
+
+    <a class="btn" href="https://t.me/cyber_8080" target="_blank">
+        [ TELEGRAM ]
+    </a>
+</div>
+
+<script>
+/* BOOT SEQUENCE */
+let lines = [
+"Checking firewall...",
+"Scanning ports...",
+"Encrypting channels...",
+"Bypassing threats...",
+"Access Granted ✔"
+];
+
+let i=0;
+function boot(){
+    if(i<lines.length){
+        document.getElementById("scanText").innerHTML+=lines[i]+"<br>";
+        i++;
+        setTimeout(boot,800);
+    }else{
+        setTimeout(()=>{
+            document.getElementById("boot").classList.add("hidden");
+            document.getElementById("main").classList.remove("hidden");
+        },1000);
+    }
+}
+boot();
+
+/* MATRIX */
+const canvas=document.getElementById("matrix");
+const ctx=canvas.getContext("2d");
+canvas.height=window.innerHeight;
+canvas.width=window.innerWidth;
+
+let letters="01";
+letters=letters.split("");
+let fontSize=14;
+let columns=canvas.width/fontSize;
+let drops=[];
+for(let x=0;x<columns;x++) drops[x]=1;
+
+function draw(){
+ctx.fillStyle="rgba(0,0,0,0.05)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+ctx.fillStyle="#00ff88";
+ctx.font=fontSize+"px monospace";
+for(let i=0;i<drops.length;i++){
+let text=letters[Math.floor(Math.random()*letters.length)];
+ctx.fillText(text,i*fontSize,drops[i]*fontSize);
+if(drops[i]*fontSize>canvas.height&&Math.random()>0.975)
+drops[i]=0;
+drops[i]++;
+}
+}
+setInterval(draw,35);
+
+/* Disable F12 */
+document.onkeydown=function(e){
+if(e.keyCode==123){return false;}
+}
+</script>
+
+</body>
+</html>
